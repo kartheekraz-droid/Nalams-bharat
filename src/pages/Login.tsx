@@ -4,7 +4,16 @@ import FlagBar from '../components/FlagBar'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import { useLanguage } from '../context/LanguageContext'
 
-type Role = 'collector' | 'field' | 'citizen'
+type Role = 'central' | 'state' | 'collector' | 'pia' | 'field' | 'citizen'
+
+const ROLES: { code: Role; label: string; to: string }[] = [
+  { code: 'central', label: 'Central Govt.', to: '/central' },
+  { code: 'state', label: 'State Govt.', to: '/state' },
+  { code: 'collector', label: 'Collector', to: '/collector' },
+  { code: 'pia', label: 'PIA', to: '/pia' },
+  { code: 'field', label: 'Field Officer', to: '/field' },
+  { code: 'citizen', label: 'Citizen', to: '/citizen' },
+]
 
 export default function Login() {
   const { t } = useLanguage()
@@ -16,7 +25,9 @@ export default function Login() {
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
     // TODO: wire up supabase.auth.signInWithPassword({ email: employeeId, password })
-    navigate(role === 'citizen' ? '/citizen' : '/dashboard')
+    // then read the role from the `profiles` table instead of the local dropdown.
+    const dest = ROLES.find((r) => r.code === role)?.to ?? '/'
+    navigate(dest)
   }
 
   return (
@@ -37,7 +48,7 @@ export default function Login() {
         <section className="grid place-items-center p-10">
           <form
             onSubmit={handleSubmit}
-            className="w-[min(420px,100%)] bg-white border border-line rounded-[18px] p-7 shadow-card"
+            className="w-[min(460px,100%)] bg-white border border-line rounded-[18px] p-7 shadow-card"
           >
             <h2>{t('login.signIn')}</h2>
             <p>{t('login.choose')}</p>
@@ -61,22 +72,22 @@ export default function Login() {
 
             <label className="block text-[13px] font-bold my-3">{t('login.roleLabel')}</label>
             <div className="grid grid-cols-3 gap-2">
-              {(['collector', 'field', 'citizen'] as Role[]).map((r) => (
+              {ROLES.map((r) => (
                 <label
-                  key={r}
+                  key={r.code}
                   className={
-                    'text-center border-2 rounded-[10px] px-1.5 py-2.5 cursor-pointer capitalize ' +
-                    (role === r ? 'border-navy text-navy' : 'border-line')
+                    'text-center border-2 rounded-[10px] px-1.5 py-2.5 cursor-pointer text-xs font-semibold ' +
+                    (role === r.code ? 'border-navy text-navy' : 'border-line')
                   }
                 >
                   <input
                     type="radio"
                     name="role"
                     className="hidden"
-                    checked={role === r}
-                    onChange={() => setRole(r)}
+                    checked={role === r.code}
+                    onChange={() => setRole(r.code)}
                   />
-                  <span>{t(`login.role.${r}`)}</span>
+                  <span>{r.label}</span>
                 </label>
               ))}
             </div>
