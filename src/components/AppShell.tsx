@@ -1,25 +1,28 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import type { ReactNode } from 'react'
+import LanguageSwitcher from './LanguageSwitcher'
+import { useLanguage } from '../context/LanguageContext'
 
 const SIDE_LINKS = [
-  { label: 'Command dashboard', to: '/dashboard' },
-  { label: 'Live GIS map', to: '/map' },
-  { label: 'Parcel case file', to: '/parcel' },
-  { label: 'Landowner portal', to: '/citizen' },
-  { label: 'Public home', to: '/' },
+  { key: 'nav.commandDashboard', to: '/dashboard' },
+  { key: 'nav.liveMap', to: '/map' },
+  { key: 'nav.parcelFile', to: '/parcel' },
+  { key: 'nav.landowner', to: '/citizen' },
+  { key: 'nav.publicHome', to: '/' },
 ]
 
 export default function AppShell({
-  active,
   topbarLeft,
   topbarRight,
   children,
 }: {
-  active: string
   topbarLeft: ReactNode
   topbarRight?: ReactNode
   children: ReactNode
 }) {
+  const { t } = useLanguage()
+  const { pathname } = useLocation()
+
   return (
     <div className="grid grid-cols-[240px_1fr] min-h-[calc(100vh-10px)] max-[900px]:grid-cols-1">
       <aside className="bg-navy-2 text-[#eef1ff] p-[20px_14px]">
@@ -33,15 +36,16 @@ export default function AppShell({
             to={l.to}
             className={
               'block text-[#d5dcff] no-underline px-3 py-2.5 rounded-[10px] text-sm font-semibold hover:bg-white/10 hover:text-white ' +
-              (l.label === active ? 'bg-white/10 text-white' : '')
+              (l.to === pathname ? 'bg-white/10 text-white' : '')
             }
           >
-            {l.label}
+            {t(l.key)}
           </Link>
         ))}
-        <p className="text-[#9eacde] text-xs m-[18px_12px]">
-          Saffron = needs action. Green = closed. Navy = inventory.
-        </p>
+        <div className="m-[18px_12px]">
+          <LanguageSwitcher variant="dark" />
+        </div>
+        <p className="text-[#9eacde] text-xs m-[10px_12px]">{t('nav.legend')}</p>
       </aside>
       <div className="min-w-0">
         <div className="bg-white border-b border-line px-6 py-3.5 flex justify-between items-center gap-3">

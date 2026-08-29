@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import FlagBar from '../components/FlagBar'
 import AppShell from '../components/AppShell'
+import { useLanguage } from '../context/LanguageContext'
 
 const MARKERS: [number, number, string, string][] = [
   [18.531, 73.844, '#000080', 'Gat 41 · Surveyed'],
@@ -12,18 +13,18 @@ const MARKERS: [number, number, string, string][] = [
 ]
 
 export default function LiveMap() {
+  const { t } = useLanguage()
   return (
     <>
       <FlagBar />
       <AppShell
-        active="Live GIS map"
-        topbarLeft={<strong>GIS · NH-48 corridor</strong>}
+        topbarLeft={<strong>{t('map.corridor')}</strong>}
         topbarRight={
-          <Link className="btn btn-navy" to="/parcel">Open selected parcel</Link>
+          <Link className="btn btn-navy" to="/parcel">{t('map.openSelected')}</Link>
         }
       >
-        <h1>Live parcel map</h1>
-        <p>Click a marker. Colour is the case stage.</p>
+        <h1>{t('map.title')}</h1>
+        <p>{t('map.desc')}</p>
 
         <div className="h-[460px] w-full rounded-2xl border border-line overflow-hidden">
           <MapContainer center={[18.5204, 73.8567]} zoom={12} className="h-full w-full">
@@ -45,10 +46,10 @@ export default function LiveMap() {
         </div>
 
         <div className="flex flex-wrap gap-3.5 mt-3 text-sm font-semibold">
-          <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#000080' }} />Identified / surveyed</span>
-          <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#FF9933' }} />Notified / objection</span>
-          <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#138808' }} />Awarded / possession</span>
-          <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#9B1C1C' }} />SLA breach</span>
+          <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#000080' }} />{t('map.legend.identified')}</span>
+          <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#FF9933' }} />{t('map.legend.notified')}</span>
+          <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#138808' }} />{t('map.legend.awarded')}</span>
+          <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#9B1C1C' }} />{t('map.legend.sla')}</span>
         </div>
       </AppShell>
     </>
