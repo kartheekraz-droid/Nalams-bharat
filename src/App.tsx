@@ -4,9 +4,11 @@ import Login from './pages/Login'
 
 import CentralDashboard from './pages/central/Dashboard'
 import CentralStates from './pages/central/States'
+import CentralGis from './pages/central/Gis'
 
 import StateDashboard from './pages/state/Dashboard'
 import StateDistricts from './pages/state/Districts'
+import StateGis from './pages/state/Gis'
 
 import CollectorDashboard from './pages/collector/Dashboard'
 import CollectorMap from './pages/collector/Map'
@@ -32,6 +34,11 @@ import CitizenNotifications from './pages/citizen/Notifications'
 import CitizenGrievance from './pages/citizen/Grievance'
 
 import ComingSoon from './components/ComingSoon'
+
+import PrivacyPolicy from './pages/legal/PrivacyPolicy'
+import TermsAndConditions from './pages/legal/TermsAndConditions'
+import RefundAndCancellationPolicy from './pages/legal/RefundAndCancellationPolicy'
+import AccountDeletionPolicy from './pages/legal/AccountDeletionPolicy'
 
 const CENTRAL_NAV = [
   { label: 'Command Center', to: '/central' },
@@ -65,7 +72,7 @@ export default function App() {
       {/* Central Government */}
       <Route path="/central" element={<CentralDashboard />} />
       <Route path="/central/states" element={<CentralStates />} />
-      <Route path="/central/gis" element={<ComingSoon portalLabel="Central Government" portalHome="/central" navItems={CENTRAL_NAV} title="National GIS Overview" description="India map with state grades, cross-state project corridors, and dispute heat map." />} />
+      <Route path="/central/gis" element={<CentralGis />} />
       <Route path="/central/budget" element={<ComingSoon portalLabel="Central Government" portalHome="/central" navItems={CENTRAL_NAV} title="Central Budget & Financial Oversight" description="Allocation vs. release vs. utilization per state, with milestone-based fund triggers." />} />
       <Route path="/central/compliance" element={<ComingSoon portalLabel="Central Government" portalHome="/central" navItems={CENTRAL_NAV} title="Policy Compliance Monitor" description="LARR Act 2013 compliance tracking — SIA, hearings, R&R, compensation timelines." />} />
       <Route path="/central/integration" element={<ComingSoon portalLabel="Central Government" portalHome="/central" navItems={CENTRAL_NAV} title="Integration Hub" description="Per-state adapter status connecting 28 different land record systems into one standard." />} />
@@ -73,7 +80,7 @@ export default function App() {
       {/* State Government */}
       <Route path="/state" element={<StateDashboard />} />
       <Route path="/state/districts" element={<StateDistricts />} />
-      <Route path="/state/gis" element={<ComingSoon portalLabel="State Government" portalHome="/state" navItems={STATE_NAV} title="State GIS Overview" description="State map with district-level grading and project corridors." />} />
+      <Route path="/state/gis" element={<StateGis />} />
       <Route path="/state/budget" element={<ComingSoon portalLabel="State Government" portalHome="/state" navItems={STATE_NAV} title="State Budget Tracker" description="Central allocation vs. utilization, drilled down to each district." />} />
 
       {/* District / Collector */}
@@ -106,6 +113,12 @@ export default function App() {
       <Route path="/citizen/documents" element={<CitizenDocuments />} />
       <Route path="/citizen/notifications" element={<CitizenNotifications />} />
       <Route path="/citizen/grievance" element={<CitizenGrievance />} />
+
+      {/* Legal / policy pages */}
+      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+      <Route path="/refund-and-cancellation-policy" element={<RefundAndCancellationPolicy />} />
+      <Route path="/account-deletion-policy" element={<AccountDeletionPolicy />} />
     </Routes>
   )
 }

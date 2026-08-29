@@ -2,31 +2,44 @@ import { Link } from 'react-router-dom'
 import PortalShell from '../../components/PortalShell'
 import GradeBadge from '../../components/GradeBadge'
 import { DISTRICT_PERFORMANCE } from '../../data/mockData'
-
-const NAV = [
-  { label: 'State Command Center', to: '/state' },
-  { label: 'District Performance', to: '/state/districts' },
-  { label: 'State GIS', to: '/state/gis' },
-  { label: 'State Budget', to: '/state/budget' },
-]
+import { useLanguage } from '../../context/LanguageContext'
 
 export default function StateDistricts() {
+  const { t } = useLanguage()
+
+  const NAV = [
+    { label: t('state.nav.command'), to: '/state' },
+    { label: t('state.nav.districts'), to: '/state/districts' },
+    { label: t('state.nav.gis'), to: '/state/gis' },
+    { label: t('state.nav.budget'), to: '/state/budget' },
+  ]
+
+  const HEADERS = [
+    t('state.districts.th.district'),
+    t('state.districts.th.activeProjects'),
+    t('state.districts.th.acresCleared'),
+    t('state.districts.th.avgDays'),
+    t('state.districts.th.disputeRate'),
+    t('state.districts.th.budgetUse'),
+    t('state.districts.th.grade'),
+  ]
+
   return (
     <PortalShell
-      portalLabel="State Government"
+      portalLabel={t('portal.state')}
       portalHome="/state"
       navItems={NAV}
-      topbarLeft={<strong>All Districts — Maharashtra</strong>}
-      topbarRight={<Link className="btn btn-line" to="/state">← Command Center</Link>}
+      topbarLeft={<strong>{t('state.districts.topbarTitle')}</strong>}
+      topbarRight={<Link className="btn btn-line" to="/state">{t('state.districts.back')}</Link>}
     >
-      <h1>District performance grid</h1>
-      <p>Click a district to open its Collector command center.</p>
+      <h1>{t('state.districts.title')}</h1>
+      <p>{t('state.districts.desc')}</p>
 
       <section className="card overflow-x-auto">
         <table className="w-full border-collapse text-[14px] min-w-[720px]">
           <thead>
             <tr>
-              {['District', 'Active Projects', 'Acres Cleared (Q3)', 'Avg. Days', 'Dispute Rate', 'Budget Use', 'Grade'].map((h) => (
+              {HEADERS.map((h) => (
                 <th key={h} className="text-left py-2.5 px-2 text-muted text-xs border-b border-[#ece8df]">{h}</th>
               ))}
             </tr>

@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import LanguageSwitcher from './LanguageSwitcher'
+import SiteFooter from './SiteFooter'
 
 export interface PortalNavItem {
   label: string
@@ -47,20 +48,21 @@ export default function PortalShell({
           </Link>
         ))}
         <div className="mt-auto pt-4">
-          <div className="m-[0_12px_12px]">
-            <LanguageSwitcher variant="dark" />
-          </div>
           <Link to={portalHome === pathname ? '/' : '/'} className="block text-[#9eacde] text-xs mx-3 no-underline hover:text-white">
             ← All portals
           </Link>
         </div>
       </aside>
-      <div className="min-w-0">
+      <div className="min-w-0 flex flex-col">
         <div className="bg-white border-b border-line px-6 py-3.5 flex justify-between items-center gap-3 flex-wrap">
-          {topbarLeft}
-          {topbarRight}
+          <div className="flex items-center gap-3 flex-wrap">{topbarLeft}</div>
+          <div className="flex items-center gap-3 flex-wrap">
+            {topbarRight}
+            <LanguageSwitcher variant="light" />
+          </div>
         </div>
-        <div className="p-[28px_24px_48px]">{children}</div>
+        <div className="p-[28px_24px_48px] flex-1">{children}</div>
+        <SiteFooter />
       </div>
     </div>
   )

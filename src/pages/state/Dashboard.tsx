@@ -3,45 +3,48 @@ import PortalShell from '../../components/PortalShell'
 import StatCard from '../../components/StatCard'
 import GradeBadge from '../../components/GradeBadge'
 import { DISTRICT_PERFORMANCE } from '../../data/mockData'
-
-const NAV = [
-  { label: 'State Command Center', to: '/state' },
-  { label: 'District Performance', to: '/state/districts' },
-  { label: 'State GIS', to: '/state/gis' },
-  { label: 'State Budget', to: '/state/budget' },
-]
+import { useLanguage } from '../../context/LanguageContext'
 
 export default function StateDashboard() {
+  const { t } = useLanguage()
+
+  const NAV = [
+    { label: t('state.nav.command'), to: '/state' },
+    { label: t('state.nav.districts'), to: '/state/districts' },
+    { label: t('state.nav.gis'), to: '/state/gis' },
+    { label: t('state.nav.budget'), to: '/state/budget' },
+  ]
+
   return (
     <PortalShell
-      portalLabel="State Government"
+      portalLabel={t('portal.state')}
       portalHome="/state"
       navItems={NAV}
-      topbarLeft={<strong>Maharashtra · State Command Center</strong>}
-      topbarRight={<span className="tag tag-s">3 districts need support</span>}
+      topbarLeft={<strong>{t('state.dash.topbarTitle')}</strong>}
+      topbarRight={<span className="tag tag-s">{t('state.dash.topbarTag')}</span>}
     >
-      <h1>State at a glance</h1>
-      <p>The Centre manages states; the state manages districts. Same national playbook, one level down.</p>
+      <h1>{t('state.dash.title')}</h1>
+      <p>{t('state.dash.desc')}</p>
 
       <div className="grid grid-cols-4 gap-3 my-5 max-[900px]:grid-cols-1">
-        <StatCard label="Active projects" value="52" />
-        <StatCard label="Acres cleared (Q3)" value="4,800" tone="green" />
-        <StatCard label="Dispute rate" value="9.8%" tone="saffron" />
-        <StatCard label="Budget utilization" value="72.0%" tone="navy" />
+        <StatCard label={t('state.dash.stat.activeProjects')} value="52" />
+        <StatCard label={t('state.dash.stat.acresCleared')} value="4,800" tone="green" />
+        <StatCard label={t('state.dash.stat.disputeRate')} value="9.8%" tone="saffron" />
+        <StatCard label={t('state.dash.stat.budgetUtil')} value="72.0%" tone="navy" />
       </div>
 
       <section className="card">
         <div className="flex justify-between items-center mb-2">
-          <h3 className="mb-0">Top districts by grade</h3>
-          <Link className="btn btn-line" to="/state/districts">See all districts</Link>
+          <h3 className="mb-0">{t('state.dash.topDistricts')}</h3>
+          <Link className="btn btn-line" to="/state/districts">{t('state.dash.seeAll')}</Link>
         </div>
         <table className="w-full border-collapse text-[14px]">
           <thead>
             <tr>
-              <th className="text-left py-2.5 px-2 text-muted text-xs border-b border-[#ece8df]">District</th>
-              <th className="text-left py-2.5 px-2 text-muted text-xs border-b border-[#ece8df]">Active Projects</th>
-              <th className="text-left py-2.5 px-2 text-muted text-xs border-b border-[#ece8df]">Dispute Rate</th>
-              <th className="text-left py-2.5 px-2 text-muted text-xs border-b border-[#ece8df]">Grade</th>
+              <th className="text-left py-2.5 px-2 text-muted text-xs border-b border-[#ece8df]">{t('state.dash.th.district')}</th>
+              <th className="text-left py-2.5 px-2 text-muted text-xs border-b border-[#ece8df]">{t('state.dash.th.activeProjects')}</th>
+              <th className="text-left py-2.5 px-2 text-muted text-xs border-b border-[#ece8df]">{t('state.dash.th.disputeRate')}</th>
+              <th className="text-left py-2.5 px-2 text-muted text-xs border-b border-[#ece8df]">{t('state.dash.th.grade')}</th>
             </tr>
           </thead>
           <tbody>

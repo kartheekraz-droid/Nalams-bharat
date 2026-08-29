@@ -1,53 +1,62 @@
 import { Link } from 'react-router-dom'
 import PortalShell from '../../components/PortalShell'
 import StatCard from '../../components/StatCard'
-
-const NAV = [
-  { label: 'Command Center', to: '/collector' },
-  { label: 'GIS Acquisition Map', to: '/collector/map' },
-  { label: 'Pending Approvals', to: '/collector/approvals' },
-  { label: 'Budget Tracker', to: '/collector/budget' },
-  { label: 'Alerts & Disputes', to: '/collector/alerts' },
-  { label: 'District Analytics', to: '/collector/analytics' },
-]
+import { useLanguage } from '../../context/LanguageContext'
 
 export default function CollectorDashboard() {
+  const { t } = useLanguage()
+
+  const NAV = [
+    { label: t('collector.nav.command'), to: '/collector' },
+    { label: t('collector.nav.map'), to: '/collector/map' },
+    { label: t('collector.nav.approvals'), to: '/collector/approvals' },
+    { label: t('collector.nav.budget'), to: '/collector/budget' },
+    { label: t('collector.nav.alerts'), to: '/collector/alerts' },
+    { label: t('collector.nav.analytics'), to: '/collector/analytics' },
+  ]
+
+  const PIPELINE = [
+    { n: 47, key: 'home.step.identified', tone: 'step-n' },
+    { n: 41, key: 'home.step.surveyed', tone: 'step-n' },
+    { n: 29, key: 'home.step.notified', tone: 'step-s' },
+    { n: 12, key: 'home.step.objection', tone: 'step-s' },
+    { n: 18, key: 'home.step.awarded', tone: 'step-g' },
+    { n: 18, key: 'home.step.possession', tone: 'step-g' },
+  ]
+
   return (
     <PortalShell
-      portalLabel="District / Collector"
+      portalLabel={t('portal.collector')}
       portalHome="/collector"
       navItems={NAV}
-      topbarLeft={<strong>Pune district · NH-48 widening</strong>}
-      topbarRight={<span className="tag tag-s">9 SLA at risk</span>}
+      topbarLeft={<strong>{t('collector.dash.topbarTitle')}</strong>}
+      topbarRight={<span className="tag tag-s">{t('collector.dash.topbarTag')}</span>}
     >
-      <h1>My district at a glance</h1>
-      <p>Not a list of files — a cockpit that tells you what needs your decision right now.</p>
+      <h1>{t('collector.dash.title')}</h1>
+      <p>{t('collector.dash.desc')}</p>
 
       <div className="grid grid-cols-4 gap-3 my-5 max-[900px]:grid-cols-1">
-        <StatCard label="Action required today" value="6 files" tone="saffron" />
-        <StatCard label="Delay alerts" value="3 overdue" tone="red" />
-        <StatCard label="Compensation pending" value="₹6.1 Cr" />
-        <StatCard label="Active disputes" value="12" tone="saffron" />
+        <StatCard label={t('collector.dash.stat.actionRequired')} value="6 files" tone="saffron" />
+        <StatCard label={t('collector.dash.stat.delayAlerts')} value="3 overdue" tone="red" />
+        <StatCard label={t('collector.dash.stat.compPending')} value="₹6.1 Cr" />
+        <StatCard label={t('collector.dash.stat.disputes')} value="12" tone="saffron" />
       </div>
 
       <div className="grid grid-cols-[1.4fr_0.8fr] gap-3.5 max-[900px]:grid-cols-1">
         <section className="card">
-          <h3>Pipeline</h3>
+          <h3>{t('collector.dash.pipeline')}</h3>
           <div className="grid grid-cols-6 gap-2 my-3 max-[900px]:grid-cols-1">
-            <div className="step step-n"><b>47</b>Identified</div>
-            <div className="step step-n"><b>41</b>Surveyed</div>
-            <div className="step step-s"><b>29</b>Notified</div>
-            <div className="step step-s"><b>12</b>Objection</div>
-            <div className="step step-g"><b>18</b>Awarded</div>
-            <div className="step step-g"><b>18</b>Possession</div>
+            {PIPELINE.map((step) => (
+              <div key={step.key} className={`step ${step.tone}`}><b>{step.n}</b>{t(step.key)}</div>
+            ))}
           </div>
         </section>
         <section className="card">
-          <h3>Today's decision</h3>
-          <p>Unblock the forest belt first. That releases most of the remaining right-of-way into award.</p>
+          <h3>{t('collector.dash.decisionTitle')}</h3>
+          <p>{t('collector.dash.decisionDesc')}</p>
           <div className="flex gap-2.5 mt-2 flex-wrap">
-            <Link className="btn btn-saffron" to="/collector/map">See on map</Link>
-            <Link className="btn btn-line" to="/collector/approvals">Open approvals</Link>
+            <Link className="btn btn-saffron" to="/collector/map">{t('collector.dash.seeMap')}</Link>
+            <Link className="btn btn-line" to="/collector/approvals">{t('collector.dash.openApprovals')}</Link>
           </div>
         </section>
       </div>

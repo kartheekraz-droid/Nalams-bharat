@@ -3,33 +3,47 @@ import PortalShell from '../../components/PortalShell'
 import GradeBadge from '../../components/GradeBadge'
 import Badge from '../../components/Badge'
 import { STATE_PERFORMANCE } from '../../data/mockData'
-
-const NAV = [
-  { label: 'Command Center', to: '/central' },
-  { label: 'State Performance', to: '/central/states' },
-  { label: 'National GIS', to: '/central/gis' },
-  { label: 'Budget Oversight', to: '/central/budget' },
-  { label: 'Policy Compliance', to: '/central/compliance' },
-  { label: 'Integration Hub', to: '/central/integration' },
-]
+import { useLanguage } from '../../context/LanguageContext'
 
 export default function CentralStates() {
+  const { t } = useLanguage()
+
+  const NAV = [
+    { label: t('central.nav.command'), to: '/central' },
+    { label: t('central.nav.states'), to: '/central/states' },
+    { label: t('central.nav.gis'), to: '/central/gis' },
+    { label: t('central.nav.budget'), to: '/central/budget' },
+    { label: t('central.nav.compliance'), to: '/central/compliance' },
+    { label: t('central.nav.integration'), to: '/central/integration' },
+  ]
+
+  const HEADERS = [
+    t('central.states.th.state'),
+    t('central.states.th.integration'),
+    t('central.states.th.activeProjects'),
+    t('central.states.th.acresCleared'),
+    t('central.states.th.avgDays'),
+    t('central.states.th.disputeRate'),
+    t('central.states.th.budgetUse'),
+    t('central.states.th.grade'),
+  ]
+
   return (
     <PortalShell
-      portalLabel="Central Government"
+      portalLabel={t('portal.central')}
       portalHome="/central"
       navItems={NAV}
-      topbarLeft={<strong>State-wise Performance Grid</strong>}
-      topbarRight={<Link className="btn btn-line" to="/central">← Command Center</Link>}
+      topbarLeft={<strong>{t('central.states.topbarTitle')}</strong>}
+      topbarRight={<Link className="btn btn-line" to="/central">{t('central.states.back')}</Link>}
     >
-      <h1>The Centre manages states, not files</h1>
-      <p>Click through to a state to see its districts and active projects (drill-down demo below links to the District/Collector portal).</p>
+      <h1>{t('central.states.title')}</h1>
+      <p>{t('central.states.desc')}</p>
 
       <section className="card overflow-x-auto">
         <table className="w-full border-collapse text-[14px] min-w-[820px]">
           <thead>
             <tr>
-              {['State/UT', 'Integration', 'Active Projects', 'Acres Cleared (Q3)', 'Avg. Days', 'Dispute Rate', 'Budget Use', 'Grade'].map((h) => (
+              {HEADERS.map((h) => (
                 <th key={h} className="text-left py-2.5 px-2 text-muted text-xs border-b border-[#ece8df]">{h}</th>
               ))}
             </tr>

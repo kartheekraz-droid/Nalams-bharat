@@ -2,15 +2,7 @@ import { Link } from 'react-router-dom'
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import PortalShell from '../../components/PortalShell'
-
-const NAV = [
-  { label: 'Command Center', to: '/collector' },
-  { label: 'GIS Acquisition Map', to: '/collector/map' },
-  { label: 'Pending Approvals', to: '/collector/approvals' },
-  { label: 'Budget Tracker', to: '/collector/budget' },
-  { label: 'Alerts & Disputes', to: '/collector/alerts' },
-  { label: 'District Analytics', to: '/collector/analytics' },
-]
+import { useLanguage } from '../../context/LanguageContext'
 
 const MARKERS: [number, number, string, string][] = [
   [18.531, 73.844, '#000080', 'Gat 41 · Surveyed'],
@@ -20,16 +12,27 @@ const MARKERS: [number, number, string, string][] = [
 ]
 
 export default function CollectorMap() {
+  const { t } = useLanguage()
+
+  const NAV = [
+    { label: t('collector.nav.command'), to: '/collector' },
+    { label: t('collector.nav.map'), to: '/collector/map' },
+    { label: t('collector.nav.approvals'), to: '/collector/approvals' },
+    { label: t('collector.nav.budget'), to: '/collector/budget' },
+    { label: t('collector.nav.alerts'), to: '/collector/alerts' },
+    { label: t('collector.nav.analytics'), to: '/collector/analytics' },
+  ]
+
   return (
     <PortalShell
-      portalLabel="District / Collector"
+      portalLabel={t('portal.collector')}
       portalHome="/collector"
       navItems={NAV}
-      topbarLeft={<strong>GIS · NH-48 corridor</strong>}
-      topbarRight={<Link className="btn btn-navy" to="/collector/parcel">Open selected parcel</Link>}
+      topbarLeft={<strong>{t('collector.map.topbarTitle')}</strong>}
+      topbarRight={<Link className="btn btn-navy" to="/collector/parcel">{t('collector.map.openSelected')}</Link>}
     >
-      <h1>GIS acquisition map — the war room</h1>
-      <p>Every parcel is a colour-coded polygon. Click a marker to open its file.</p>
+      <h1>{t('collector.map.title')}</h1>
+      <p>{t('collector.map.desc')}</p>
 
       <div className="h-[460px] w-full rounded-2xl border border-line overflow-hidden">
         <MapContainer center={[18.5204, 73.8567]} zoom={12} className="h-full w-full">
@@ -43,10 +46,10 @@ export default function CollectorMap() {
       </div>
 
       <div className="flex flex-wrap gap-3.5 mt-3 text-sm font-semibold">
-        <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#138808' }} />Cleared</span>
-        <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#FFCC33' }} />Under survey</span>
-        <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#FF9933' }} />Awaiting award</span>
-        <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#9B1C1C' }} />Disputed / delayed</span>
+        <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#138808' }} />{t('collector.map.legend.cleared')}</span>
+        <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#FFCC33' }} />{t('collector.map.legend.underSurvey')}</span>
+        <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#FF9933' }} />{t('collector.map.legend.awaitingAward')}</span>
+        <span><i className="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style={{ background: '#9B1C1C' }} />{t('collector.map.legend.disputed')}</span>
       </div>
     </PortalShell>
   )

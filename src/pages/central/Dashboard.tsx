@@ -1,44 +1,43 @@
 import PortalShell from '../../components/PortalShell'
 import StatCard from '../../components/StatCard'
-
-const TICKER = [
-  'Collector of Guntur approved compensation award for Hyderabad Metro Phase 2',
-  'Maharashtra crossed 10,000 acres cleared this quarter',
-  'Grievance #G-8842 in Bihar escalated beyond 30 days — Central review triggered',
-]
-
-const NAV = [
-  { label: 'Command Center', to: '/central' },
-  { label: 'State Performance', to: '/central/states' },
-  { label: 'National GIS', to: '/central/gis' },
-  { label: 'Budget Oversight', to: '/central/budget' },
-  { label: 'Policy Compliance', to: '/central/compliance' },
-  { label: 'Integration Hub', to: '/central/integration' },
-]
+import { useLanguage } from '../../context/LanguageContext'
 
 export default function CentralDashboard() {
+  const { t } = useLanguage()
+
+  const TICKER = [t('central.dash.ticker1'), t('central.dash.ticker2'), t('central.dash.ticker3')]
+
+  const NAV = [
+    { label: t('central.nav.command'), to: '/central' },
+    { label: t('central.nav.states'), to: '/central/states' },
+    { label: t('central.nav.gis'), to: '/central/gis' },
+    { label: t('central.nav.budget'), to: '/central/budget' },
+    { label: t('central.nav.compliance'), to: '/central/compliance' },
+    { label: t('central.nav.integration'), to: '/central/integration' },
+  ]
+
   return (
     <PortalShell
-      portalLabel="Central Government"
+      portalLabel={t('portal.central')}
       portalHome="/central"
       navItems={NAV}
-      topbarLeft={<strong>National Command Center · India at a Glance</strong>}
-      topbarRight={<span className="tag tag-s">8.5% national dispute rate</span>}
+      topbarLeft={<strong>{t('central.dash.topbarTitle')}</strong>}
+      topbarRight={<span className="tag tag-s">{t('central.dash.topbarTag')}</span>}
     >
-      <h1>India at a glance</h1>
-      <p>Every state, every project, one screen — the highest level of end-to-end digital monitoring.</p>
+      <h1>{t('central.dash.title')}</h1>
+      <p>{t('central.dash.desc')}</p>
 
       <div className="grid grid-cols-3 gap-3 my-5 max-[900px]:grid-cols-1">
-        <StatCard label="Land under acquisition" value="1,24,500 acres" />
-        <StatCard label="Active national projects" value="342" />
-        <StatCard label="Compensation disbursed (FY26)" value="₹12,450 Cr" tone="green" />
-        <StatCard label="National dispute rate" value="8.5%" tone="saffron" />
-        <StatCard label="States with critical delays" value="4 flagged" tone="red" />
-        <StatCard label="Platform integration" value="18 / 28 states" tone="navy" />
+        <StatCard label={t('central.dash.stat.land')} value="1,24,500 acres" />
+        <StatCard label={t('central.dash.stat.projects')} value="342" />
+        <StatCard label={t('central.dash.stat.compensation')} value="₹12,450 Cr" tone="green" />
+        <StatCard label={t('central.dash.stat.disputeRate')} value="8.5%" tone="saffron" />
+        <StatCard label={t('central.dash.stat.statesDelay')} value="4 flagged" tone="red" />
+        <StatCard label={t('central.dash.stat.integration')} value="18 / 28 states" tone="navy" />
       </div>
 
       <section className="card">
-        <h3>Real-time national ticker</h3>
+        <h3>{t('central.dash.tickerTitle')}</h3>
         <ul className="space-y-2 mt-2">
           {TICKER.map((line) => (
             <li key={line} className="text-sm text-muted border-b border-[#ece8df] pb-2 last:border-0">

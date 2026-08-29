@@ -1,37 +1,48 @@
 import PortalShell from '../../components/PortalShell'
-
-const NAV = [
-  { label: 'Command Center', to: '/collector' },
-  { label: 'GIS Acquisition Map', to: '/collector/map' },
-  { label: 'Pending Approvals', to: '/collector/approvals' },
-  { label: 'Budget Tracker', to: '/collector/budget' },
-  { label: 'Alerts & Disputes', to: '/collector/alerts' },
-  { label: 'District Analytics', to: '/collector/analytics' },
-]
-
-const TIMELINE = [
-  { title: 'Identified', detail: '4 Jun · alignment freeze', done: true },
-  { title: 'Survey & valuation', detail: '22 Jun · joint measurement', done: true },
-  { title: 'Notification', detail: '12 Aug · Section 11', done: true },
-  { title: 'Objection window', detail: 'Hearing overdue by 2 days', done: false },
-  { title: 'Award & payment', detail: 'Not started', done: false },
-]
+import { useLanguage } from '../../context/LanguageContext'
 
 export default function CollectorParcel() {
+  const { t } = useLanguage()
+
+  const NAV = [
+    { label: t('collector.nav.command'), to: '/collector' },
+    { label: t('collector.nav.map'), to: '/collector/map' },
+    { label: t('collector.nav.approvals'), to: '/collector/approvals' },
+    { label: t('collector.nav.budget'), to: '/collector/budget' },
+    { label: t('collector.nav.alerts'), to: '/collector/alerts' },
+    { label: t('collector.nav.analytics'), to: '/collector/analytics' },
+  ]
+
+  const TIMELINE = [
+    { title: t('parcel.tl.identified'), detail: t('parcel.tl.identifiedDate'), done: true },
+    { title: t('parcel.tl.survey'), detail: t('parcel.tl.surveyDate'), done: true },
+    { title: t('parcel.tl.notification'), detail: t('parcel.tl.notificationDate'), done: true },
+    { title: t('parcel.tl.objection'), detail: t('parcel.tl.objectionDate'), done: false },
+    { title: t('parcel.tl.award'), detail: t('parcel.tl.awardDate'), done: false },
+  ]
+
+  const DOCS = [
+    t('collector.parcel.doc1'),
+    t('collector.parcel.doc2'),
+    t('collector.parcel.doc3'),
+    t('collector.parcel.doc4'),
+    t('collector.parcel.doc5'),
+  ]
+
   return (
     <PortalShell
-      portalLabel="District / Collector"
+      portalLabel={t('portal.collector')}
       portalHome="/collector"
       navItems={NAV}
-      topbarLeft={<strong>Wadgaon · Gat 112</strong>}
-      topbarRight={<span className="tag tag-s">Under objection</span>}
+      topbarLeft={<strong>{t('collector.parcel.topbarTitle')}</strong>}
+      topbarRight={<span className="tag tag-s">{t('collector.parcel.topbarTag')}</span>}
     >
-      <h1>Suresh Patil · 2.14 ha</h1>
-      <p>Section 11 notice on 12 Aug. Hearing is overdue.</p>
+      <h1>{t('collector.parcel.title')}</h1>
+      <p>{t('collector.parcel.desc')}</p>
 
       <div className="grid grid-cols-[1.1fr_0.9fr] gap-3.5 max-[900px]:grid-cols-1">
         <section className="card">
-          <h3>Statutory timeline</h3>
+          <h3>{t('collector.parcel.timelineTitle')}</h3>
           <div className="border-l-[3px] border-navy ml-2 mt-2 pl-[18px]">
             {TIMELINE.map((step) => (
               <div key={step.title} className="mb-4 relative">
@@ -45,36 +56,34 @@ export default function CollectorParcel() {
             ))}
           </div>
 
-          <h3>Documents</h3>
+          <h3>{t('collector.parcel.documentsTitle')}</h3>
           <ul className="text-sm text-muted space-y-1.5">
-            <li>Section 4 Notification</li>
-            <li>Social Impact Assessment report</li>
-            <li>Land survey report (geo-tagged photos)</li>
-            <li>Ownership proof (auto-verified)</li>
-            <li>Compensation calculation sheet</li>
+            {DOCS.map((doc) => (
+              <li key={doc}>{doc}</li>
+            ))}
           </ul>
 
           <div className="flex gap-2.5 mt-4 flex-wrap">
-            <button className="btn btn-navy" type="button">Approve compensation award</button>
-            <button className="btn btn-line" type="button">Send back / re-survey</button>
+            <button className="btn btn-navy" type="button">{t('collector.parcel.approveBtn')}</button>
+            <button className="btn btn-line" type="button">{t('collector.parcel.sendBackBtn')}</button>
           </div>
         </section>
 
         <section className="card">
-          <h3>Decision support</h3>
+          <h3>{t('collector.parcel.decisionSupportTitle')}</h3>
           <div className="space-y-3 text-sm">
-            <p><span className="tag tag-g">Fairness</span> Market rate ₹16,00,000/acre. Offered ₹15,00,000. Status: FAIR.</p>
-            <p><span className="tag tag-r">Bottleneck</span> At Survey stage for 58 days. Legal limit 60 days — act now.</p>
-            <p><span className="tag tag-s">Dispute predictor</span> 75% chance of legal challenge based on 50 similar cases. Suggest increasing solatium or early mediation.</p>
-            <p><span className="tag tag-n">Neighbouring awards</span> 5 nearby landowners accepted ₹16,50,000/acre — this offer is consistent.</p>
+            <p><span className="tag tag-g">{t('collector.parcel.fairnessTag')}</span> {t('collector.parcel.fairnessText')}</p>
+            <p><span className="tag tag-r">{t('collector.parcel.bottleneckTag')}</span> {t('collector.parcel.bottleneckText')}</p>
+            <p><span className="tag tag-s">{t('collector.parcel.disputeTag')}</span> {t('collector.parcel.disputeText')}</p>
+            <p><span className="tag tag-n">{t('collector.parcel.neighbourTag')}</span> {t('collector.parcel.neighbourText')}</p>
           </div>
 
-          <h3 className="mt-4">Draft compensation</h3>
+          <h3 className="mt-4">{t('collector.parcel.compTitle')}</h3>
           <table className="w-full border-collapse text-[15px]">
             <tbody>
-              <tr><td className="py-2 px-2 border-b border-[#ece8df]">Market value</td><td className="py-2 px-2 border-b border-[#ece8df]">₹48,20,000</td></tr>
-              <tr><td className="py-2 px-2 border-b border-[#ece8df]">Solatium (100%)</td><td className="py-2 px-2 border-b border-[#ece8df]">₹48,20,000</td></tr>
-              <tr><td className="py-2 px-2">Indicative award</td><td className="py-2 px-2"><strong>₹97,50,000</strong></td></tr>
+              <tr><td className="py-2 px-2 border-b border-[#ece8df]">{t('collector.parcel.comp.market')}</td><td className="py-2 px-2 border-b border-[#ece8df]">₹48,20,000</td></tr>
+              <tr><td className="py-2 px-2 border-b border-[#ece8df]">{t('collector.parcel.comp.solatium')}</td><td className="py-2 px-2 border-b border-[#ece8df]">₹48,20,000</td></tr>
+              <tr><td className="py-2 px-2">{t('collector.parcel.comp.total')}</td><td className="py-2 px-2"><strong>₹97,50,000</strong></td></tr>
             </tbody>
           </table>
         </section>
