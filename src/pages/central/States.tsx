@@ -2,11 +2,12 @@ import { Link } from 'react-router-dom'
 import PortalShell from '../../components/PortalShell'
 import GradeBadge from '../../components/GradeBadge'
 import Badge from '../../components/Badge'
-import { STATE_PERFORMANCE } from '../../data/mockData'
+import { useStatePerformance } from '../../hooks/useNalamsData'
 import { useLanguage } from '../../context/LanguageContext'
 
 export default function CentralStates() {
   const { t } = useLanguage()
+  const { data: statePerformance } = useStatePerformance()
 
   const NAV = [
     { label: t('central.nav.command'), to: '/central' },
@@ -49,7 +50,7 @@ export default function CentralStates() {
             </tr>
           </thead>
           <tbody>
-            {STATE_PERFORMANCE.map((row) => (
+            {statePerformance.map((row) => (
               <tr key={row.state}>
                 <td className="py-2.5 px-2 border-b border-[#ece8df] font-semibold">
                   <Link to="/state" className="text-navy no-underline hover:underline">{row.state}</Link>

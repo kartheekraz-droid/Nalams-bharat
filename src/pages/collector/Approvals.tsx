@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import PortalShell from '../../components/PortalShell'
 import Badge from '../../components/Badge'
-import { APPROVAL_QUEUE, riskTone } from '../../data/mockData'
+import { riskTone } from '../../data/mockData'
+import { useApprovalQueue } from '../../hooks/useNalamsData'
 import { useLanguage } from '../../context/LanguageContext'
 
 export default function CollectorApprovals() {
   const { t } = useLanguage()
+  const { data: approvalQueue } = useApprovalQueue()
 
   const NAV = [
     { label: t('collector.nav.command'), to: '/collector' },
@@ -47,7 +49,7 @@ export default function CollectorApprovals() {
             </tr>
           </thead>
           <tbody>
-            {APPROVAL_QUEUE.sort((a, b) => b.riskScore - a.riskScore).map((f) => (
+            {[...approvalQueue].sort((a, b) => b.riskScore - a.riskScore).map((f) => (
               <tr key={f.surveyNo}>
                 <td className="py-2.5 px-2 border-b border-[#ece8df]">{f.project}</td>
                 <td className="py-2.5 px-2 border-b border-[#ece8df] font-semibold">

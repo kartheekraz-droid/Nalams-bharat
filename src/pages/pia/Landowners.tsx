@@ -1,6 +1,6 @@
 import PortalShell from '../../components/PortalShell'
 import Badge from '../../components/Badge'
-import { LANDOWNERS } from '../../data/mockData'
+import { useLandowners } from '../../hooks/useNalamsData'
 
 const NAV = [
   { label: 'Dashboard', to: '/pia' },
@@ -19,6 +19,7 @@ const STATUS_TONE = {
 } as const
 
 export default function PiaLandowners() {
+  const { data: landowners } = useLandowners()
   return (
     <PortalShell
       portalLabel="Project Implementing Agency"
@@ -39,7 +40,7 @@ export default function PiaLandowners() {
             </tr>
           </thead>
           <tbody>
-            {LANDOWNERS.map((l) => (
+            {landowners.map((l) => (
               <tr key={l.surveyNo}>
                 <td className="py-2.5 px-2 border-b border-[#ece8df] font-semibold">{l.name}</td>
                 <td className="py-2.5 px-2 border-b border-[#ece8df]">{l.village}</td>

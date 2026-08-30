@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import PortalShell from '../../components/PortalShell'
 import Badge from '../../components/Badge'
-import { PIA_PROJECTS } from '../../data/mockData'
+import { usePiaProjects } from '../../hooks/useNalamsData'
 
 const NAV = [
   { label: 'Dashboard', to: '/pia' },
@@ -15,6 +15,7 @@ const NAV = [
 const STATUS_TONE = { 'On Track': 'green', Delayed: 'saffron', Critical: 'red' } as const
 
 export default function PiaProjects() {
+  const { data: projects } = usePiaProjects()
   return (
     <PortalShell
       portalLabel="Project Implementing Agency"
@@ -36,7 +37,7 @@ export default function PiaProjects() {
             </tr>
           </thead>
           <tbody>
-            {PIA_PROJECTS.map((p) => (
+            {projects.map((p) => (
               <tr key={p.name}>
                 <td className="py-2.5 px-2 border-b border-[#ece8df] font-semibold">{p.name}</td>
                 <td className="py-2.5 px-2 border-b border-[#ece8df]">{p.district}</td>

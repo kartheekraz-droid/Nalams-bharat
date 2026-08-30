@@ -3,7 +3,7 @@ import FlagBar from '../../components/FlagBar'
 import SiteHeader from '../../components/SiteHeader'
 import SiteFooter from '../../components/SiteFooter'
 import Badge from '../../components/Badge'
-import { CITIZEN_PARCELS } from '../../data/mockData'
+import { useCitizenParcels } from '../../hooks/useNalamsData'
 
 const NAV = [
   { key: 'nav.home', to: '/' },
@@ -19,6 +19,7 @@ const STATUS_TONE = {
 } as const
 
 export default function MyLands() {
+  const { data: citizenParcels } = useCitizenParcels()
   return (
     <>
       <FlagBar />
@@ -31,7 +32,7 @@ export default function MyLands() {
           <p>Every parcel under acquisition, in one place — no Tehsil visit required.</p>
 
           <div className="grid grid-cols-1 gap-3">
-            {CITIZEN_PARCELS.map((p) => (
+            {citizenParcels.map((p) => (
               <div key={p.surveyNo} className="card flex items-center justify-between gap-4 flex-wrap">
                 <div>
                   <p className="mb-1"><Badge tone={STATUS_TONE[p.status]}>{p.status}</Badge></p>
