@@ -3,7 +3,7 @@ import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import PortalShell from '../../components/PortalShell'
 import GradeBadge from '../../components/GradeBadge'
-import { useDistrictPerformance } from '../../hooks/useNalamsData'
+import { DISTRICT_PERFORMANCE } from '../../data/mockData'
 import { useLanguage } from '../../context/LanguageContext'
 
 const GRADE_COLOR: Record<string, string> = {
@@ -23,7 +23,6 @@ const DISTRICT_COORDS: Record<string, [number, number]> = {
 export default function StateGis() {
   const { t } = useLanguage()
   const navigate = useNavigate()
-  const { data: districtPerformance } = useDistrictPerformance()
 
   const NAV = [
     { label: t('state.nav.command'), to: '/state' },
@@ -45,7 +44,7 @@ export default function StateGis() {
       <div className="h-[500px] w-full rounded-2xl border border-line overflow-hidden">
         <MapContainer center={[19.6, 76.2]} zoom={7} className="h-full w-full">
           <TileLayer attribution="&copy; OpenStreetMap" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-          {districtPerformance.map((d) => {
+          {DISTRICT_PERFORMANCE.map((d) => {
             const coords = DISTRICT_COORDS[d.district]
             if (!coords) return null
             const color = GRADE_COLOR[d.grade]
@@ -73,7 +72,7 @@ export default function StateGis() {
       <div className="card mt-3">
         <h3 className="mb-2">Grades</h3>
         <div className="flex flex-wrap gap-4 items-center text-sm font-semibold">
-          {districtPerformance.map((d) => (
+          {DISTRICT_PERFORMANCE.map((d) => (
             <span key={d.district} className="flex items-center gap-2">
               <GradeBadge grade={d.grade} /> {d.district}
             </span>

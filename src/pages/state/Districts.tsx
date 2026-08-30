@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom'
 import PortalShell from '../../components/PortalShell'
 import GradeBadge from '../../components/GradeBadge'
-import { useDistrictPerformance } from '../../hooks/useNalamsData'
+import { DISTRICT_PERFORMANCE } from '../../data/mockData'
 import { useLanguage } from '../../context/LanguageContext'
 
 export default function StateDistricts() {
   const { t } = useLanguage()
-  const { data: districtPerformance } = useDistrictPerformance()
 
   const NAV = [
     { label: t('state.nav.command'), to: '/state' },
@@ -46,7 +45,7 @@ export default function StateDistricts() {
             </tr>
           </thead>
           <tbody>
-            {districtPerformance.map((d) => (
+            {DISTRICT_PERFORMANCE.map((d) => (
               <tr key={d.district}>
                 <td className="py-2.5 px-2 border-b border-[#ece8df] font-semibold">
                   <Link to="/collector" className="text-navy no-underline hover:underline">{d.district}</Link>

@@ -1,5 +1,6 @@
 import PortalShell from '../../components/PortalShell'
 import StatCard from '../../components/StatCard'
+import CompensationCalculator from '../../components/CompensationCalculator'
 
 const NAV = [
   { label: 'Dashboard', to: '/pia' },
@@ -40,6 +41,14 @@ export default function PiaDashboard() {
           <button className="btn btn-line" type="button">Record objections</button>
         </div>
       </section>
+
+      <div className="mt-3.5">
+        <CompensationCalculator
+          variant="officer"
+          title="Draft compensation calculator"
+          note="Prepare a defensible draft award before it goes to the Collector — every line item visible to the landowner too."
+        />
+      </div>
     </PortalShell>
   )
 }

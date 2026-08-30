@@ -22,14 +22,15 @@ export default function SiteFooter({ noteKey = 'footer.note' }: { noteKey?: stri
             <li><Link className="text-[#c9d2ff] no-underline hover:text-white" to="/#how-it-works">{t('footer.products.howItWorks')}</Link></li>
             <li><Link className="text-[#c9d2ff] no-underline hover:text-white" to="/#pricing">{t('footer.products.pricing')}</Link></li>
             <li><Link className="text-[#c9d2ff] no-underline hover:text-white" to="/pia/documents">{t('footer.products.documentVault')}</Link></li>
+            <li><Link className="text-[#c9d2ff] no-underline hover:text-white" to="/how-to-use">{t('footer.products.howToUse')}</Link></li>
           </ul>
         </div>
 
         <div>
           <h4 className="text-white text-xs font-bold uppercase tracking-wide mb-3">{t('footer.resources')}</h4>
           <ul className="space-y-2 list-none p-0 m-0">
-            <li><Link className="text-[#c9d2ff] no-underline hover:text-white" to="/#blog">{t('footer.resources.blog')}</Link></li>
-            <li><Link className="text-[#c9d2ff] no-underline hover:text-white" to="/#blog">{t('footer.resources.surveyUpdates')}</Link></li>
+            <li><Link className="text-[#c9d2ff] no-underline hover:text-white" to="/blog">{t('footer.resources.blog')}</Link></li>
+            <li><Link className="text-[#c9d2ff] no-underline hover:text-white" to="/blog">{t('footer.resources.surveyUpdates')}</Link></li>
             <li><Link className="text-[#c9d2ff] no-underline hover:text-white" to="/#about-us">{t('footer.resources.faqs')}</Link></li>
             <li><a className="text-[#c9d2ff] no-underline hover:text-white" href="mailto:hello@nalams.india">{t('footer.resources.contact')}</a></li>
           </ul>

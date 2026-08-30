@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import PortalShell from '../../components/PortalShell'
 import Badge from '../../components/Badge'
-import { useFieldQueue } from '../../hooks/useNalamsData'
+import CompensationCalculator from '../../components/CompensationCalculator'
+import { FIELD_QUEUE } from '../../data/mockData'
 
 const NAV = [
   { label: 'Verification Queue', to: '/field' },
@@ -16,7 +17,6 @@ const STATUS_TONE = {
 } as const
 
 export default function FieldDashboard() {
-  const { data: fieldQueue } = useFieldQueue()
   return (
     <PortalShell
       portalLabel="Field Officer"
@@ -29,7 +29,7 @@ export default function FieldDashboard() {
       <p>Approve, reject, or flag a dispute — based on what you see standing on the land.</p>
 
       <div className="grid grid-cols-1 gap-3">
-        {fieldQueue.map((task) => (
+        {FIELD_QUEUE.map((task) => (
           <div key={task.surveyNo} className="card flex items-center justify-between gap-4 flex-wrap">
             <div>
               <p className="mb-1"><Badge tone={STATUS_TONE[task.status]}>{task.status}</Badge></p>
@@ -44,6 +44,14 @@ export default function FieldDashboard() {
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="mt-3.5">
+        <CompensationCalculator
+          variant="officer"
+          title="On-site compensation calculator"
+          note="Walk a landowner through the numbers on the spot during your visit, instead of leaving them waiting for an office visit."
+        />
       </div>
     </PortalShell>
   )

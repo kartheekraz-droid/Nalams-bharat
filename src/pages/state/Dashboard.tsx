@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom'
 import PortalShell from '../../components/PortalShell'
 import StatCard from '../../components/StatCard'
 import GradeBadge from '../../components/GradeBadge'
-import { useDistrictPerformance } from '../../hooks/useNalamsData'
+import CompensationCalculator from '../../components/CompensationCalculator'
+import { DISTRICT_PERFORMANCE } from '../../data/mockData'
 import { useLanguage } from '../../context/LanguageContext'
 
 export default function StateDashboard() {
   const { t } = useLanguage()
-  const { data: districtPerformance } = useDistrictPerformance()
 
   const NAV = [
     { label: t('state.nav.command'), to: '/state' },
@@ -49,7 +49,7 @@ export default function StateDashboard() {
             </tr>
           </thead>
           <tbody>
-            {districtPerformance.map((d) => (
+            {DISTRICT_PERFORMANCE.map((d) => (
               <tr key={d.district}>
                 <td className="py-2.5 px-2 border-b border-[#ece8df] font-semibold">
                   <Link to="/collector" className="text-navy no-underline hover:underline">{d.district}</Link>
@@ -62,6 +62,14 @@ export default function StateDashboard() {
           </tbody>
         </table>
       </section>
+
+      <div className="mt-3.5">
+        <CompensationCalculator
+          variant="officer"
+          title="State-level compensation sanity check"
+          note="Spot-check whether a district's awards line up with the LARR Act, 2013 formula before they raise a flag."
+        />
+      </div>
     </PortalShell>
   )
 }

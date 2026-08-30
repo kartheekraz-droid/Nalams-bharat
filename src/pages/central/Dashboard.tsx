@@ -1,5 +1,6 @@
 import PortalShell from '../../components/PortalShell'
 import StatCard from '../../components/StatCard'
+import CompensationCalculator from '../../components/CompensationCalculator'
 import { useLanguage } from '../../context/LanguageContext'
 
 export default function CentralDashboard() {
@@ -46,6 +47,14 @@ export default function CentralDashboard() {
           ))}
         </ul>
       </section>
+
+      <div className="mt-3.5">
+        <CompensationCalculator
+          variant="officer"
+          title="National compensation benchmark"
+          note="Benchmark a state's reported figures against the standard LARR Act, 2013 formula for policy compliance reviews."
+        />
+      </div>
     </PortalShell>
   )
 }

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import PortalShell from '../../components/PortalShell'
 import StatCard from '../../components/StatCard'
+import CompensationCalculator from '../../components/CompensationCalculator'
 import { useLanguage } from '../../context/LanguageContext'
 
 export default function CollectorDashboard() {
@@ -59,6 +60,13 @@ export default function CollectorDashboard() {
             <Link className="btn btn-line" to="/collector/approvals">{t('collector.dash.openApprovals')}</Link>
           </div>
         </section>
+      </div>
+
+      <div className="mt-3.5">
+        <CompensationCalculator
+          variant="officer"
+          note="Cross-check a PIA's compensation award before you sign off on it — same LARR Act, 2013 formula the landowner sees."
+        />
       </div>
     </PortalShell>
   )

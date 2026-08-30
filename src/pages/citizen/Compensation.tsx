@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import FlagBar from '../../components/FlagBar'
 import SiteHeader from '../../components/SiteHeader'
 import SiteFooter from '../../components/SiteFooter'
+import CompensationCalculator from '../../components/CompensationCalculator'
 
 const NAV = [
   { key: 'nav.home', to: '/' },
@@ -42,6 +43,15 @@ export default function CitizenCompensation() {
           </div>
 
           <Link className="btn btn-line mt-4 inline-block" to="/citizen">← Back to my lands</Link>
+        </div>
+      </section>
+
+      <section className="py-4">
+        <div className="wrap max-w-[760px]">
+          <p className="kicker">Try it yourself</p>
+          <h2>Not sure your own case adds up?</h2>
+          <p>Plug in your land's numbers below and see the same calculation the government uses — no waiting on an officer to explain it.</p>
+          <CompensationCalculator variant="citizen" />
         </div>
       </section>
 

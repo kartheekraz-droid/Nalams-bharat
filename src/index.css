@@ -87,4 +87,121 @@ body {
   p {
     @apply text-muted mb-4;
   }
+
+  /* ---------- motion: card + image hover polish (additive, no layout change) ---------- */
+  .card {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0, 0, 80, 0.12);
+    border-color: #c7c0ae;
+  }
+
+  .btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .thumb-wrap {
+    @apply relative overflow-hidden rounded-xl mb-3.5;
+  }
+  .thumb-wrap img {
+    @apply w-full h-full object-cover block transition-transform duration-[600ms] ease-out;
+  }
+  .card:hover .thumb-wrap img {
+    transform: scale(1.06);
+  }
+}
+
+/* ---------- scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1.is-visible { transition-delay: 0.08s; }
+.reveal-delay-2.is-visible { transition-delay: 0.16s; }
+.reveal-delay-3.is-visible { transition-delay: 0.24s; }
+.reveal-delay-4.is-visible { transition-delay: 0.32s; }
+.reveal-delay-5.is-visible { transition-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- route fade-in ---------- */
+@keyframes route-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.route-fade {
+  animation: route-fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- chakra loader ---------- */
+@keyframes chakra-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.chakra-spin {
+  animation: chakra-spin 1.1s linear infinite;
+}
+
+@keyframes loader-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+.loader-hide {
+  animation: loader-fade-out 0.5s ease forwards;
+}
+
+/* ---------- skeleton loading shimmer ---------- */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #ece8de 25%, #f6f3ea 37%, #ece8de 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* ---------- gentle float for decorative art ---------- */
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-slow {
+  animation: gentle-float 6s ease-in-out infinite;
+}
+
+/* ---------- fade/scale-in for images once loaded ---------- */
+@keyframes img-pop-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+.img-pop {
+  animation: img-pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

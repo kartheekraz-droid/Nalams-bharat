@@ -1,6 +1,10 @@
-import { Routes, Route } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import Login from './pages/Login'
+import Blog from './pages/Blog'
+import HowToUse from './pages/HowToUse'
+import PageLoader from './components/PageLoader'
 
 import CentralDashboard from './pages/central/Dashboard'
 import CentralStates from './pages/central/States'
@@ -64,10 +68,28 @@ const COLLECTOR_NAV = [
 ]
 
 export default function App() {
+  const [booting, setBooting] = useState(true)
+  const [hideLoader, setHideLoader] = useState(false)
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const showFor = setTimeout(() => setHideLoader(true), 550)
+    const unmountAfter = setTimeout(() => setBooting(false), 1000)
+    return () => {
+      clearTimeout(showFor)
+      clearTimeout(unmountAfter)
+    }
+  }, [])
+
   return (
-    <Routes>
+    <>
+      {booting && <PageLoader hide={hideLoader} />}
+      <div key={pathname} className="route-fade">
+        <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/blog" element={<Blog />} />
+      <Route path="/how-to-use" element={<HowToUse />} />
 
       {/* Central Government */}
       <Route path="/central" element={<CentralDashboard />} />
@@ -119,6 +141,8 @@ export default function App() {
       <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
       <Route path="/refund-and-cancellation-policy" element={<RefundAndCancellationPolicy />} />
       <Route path="/account-deletion-policy" element={<AccountDeletionPolicy />} />
-    </Routes>
+        </Routes>
+      </div>
+    </>
   )
 }
