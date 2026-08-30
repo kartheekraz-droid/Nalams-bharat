@@ -44,6 +44,8 @@ export default function SiteHeader({
               {t(link.key)}
             </Link>
           ))}
+          <Link to="/login" className="text-[#dce3ff] no-underline px-3 py-2 rounded-full text-sm font-semibold hover:bg-white/10 hover:text-white">Sign In</Link>
+          <Link to="/signup" className="btn btn-saffron !py-2 !px-4 text-sm">Sign Up</Link>
           <LanguageSwitcher variant="dark" />
         </nav>
       </div>

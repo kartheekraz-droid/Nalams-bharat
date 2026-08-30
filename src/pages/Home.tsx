@@ -17,12 +17,12 @@ const NAV = [
 ]
 
 const PORTALS = [
-  { title: 'Central Government', desc: 'National command centre, state performance grid, cross-state corridors.', to: '/central/gis', btn: 'btn-navy', image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&q=80&w=480' },
-  { title: 'State Government', desc: 'State-level command centre and district performance grid.', to: '/state/gis', btn: 'btn-navy', image: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&q=80&w=480' },
-  { title: 'District / Collector', desc: 'GIS war room, risk-scored approvals queue, individual case files.', to: '/collector/map', btn: 'btn-navy', image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=480' },
-  { title: 'Project Implementing Agency', desc: 'Projects, land identification, landowners, documents, grievances.', to: '/pia/land', btn: 'btn-saffron', image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=480' },
-  { title: 'Field Officer', desc: 'Verification queue, geo-tagged inspection, boundary map.', to: '/field/map', btn: 'btn-saffron', image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=480' },
-  { title: 'Citizen / Landowner', desc: 'Track your case, compensation breakdown, documents, grievances.', to: '/citizen', btn: 'btn-green', image: 'https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&q=80&w=480' },
+  { title: 'Central Government', desc: 'National command centre, state performance grid, cross-state corridors.', to: '/login?role=central', btn: 'btn-navy', image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&q=80&w=480' },
+  { title: 'State Government', desc: 'State-level command centre and district performance grid.', to: '/login?role=state', btn: 'btn-navy', image: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&q=80&w=480' },
+  { title: 'District / Collector', desc: 'GIS war room, risk-scored approvals queue, individual case files.', to: '/login?role=collector', btn: 'btn-navy', image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=480' },
+  { title: 'Project Implementing Agency', desc: 'Projects, land identification, landowners, documents, grievances.', to: '/login?role=pia', btn: 'btn-saffron', image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=480' },
+  { title: 'Field Officer', desc: 'Verification queue, geo-tagged inspection, boundary map.', to: '/login?role=field', btn: 'btn-saffron', image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=480' },
+  { title: 'Citizen / Landowner', desc: 'Track your case, compensation breakdown, documents, grievances.', to: '/login?role=citizen', btn: 'btn-green', image: 'https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&q=80&w=480' },
 ]
 
 const FEATURE_IMAGES = [

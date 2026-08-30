@@ -38,6 +38,7 @@ import CitizenNotifications from './pages/citizen/Notifications'
 import CitizenGrievance from './pages/citizen/Grievance'
 
 import ComingSoon from './components/ComingSoon'
+import ProtectedRoute from './components/ProtectedRoute'
 
 import PrivacyPolicy from './pages/legal/PrivacyPolicy'
 import TermsAndConditions from './pages/legal/TermsAndConditions'
@@ -87,54 +88,55 @@ export default function App() {
       <div key={pathname} className="route-fade">
         <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/login" element={<Login />} />
+      <Route path="/login" element={<Login mode="signin" />} />
+      <Route path="/signup" element={<Login mode="signup" />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/how-to-use" element={<HowToUse />} />
 
       {/* Central Government */}
-      <Route path="/central" element={<CentralDashboard />} />
-      <Route path="/central/states" element={<CentralStates />} />
-      <Route path="/central/gis" element={<CentralGis />} />
-      <Route path="/central/budget" element={<ComingSoon portalLabel="Central Government" portalHome="/central" navItems={CENTRAL_NAV} title="Central Budget & Financial Oversight" description="Allocation vs. release vs. utilization per state, with milestone-based fund triggers." />} />
-      <Route path="/central/compliance" element={<ComingSoon portalLabel="Central Government" portalHome="/central" navItems={CENTRAL_NAV} title="Policy Compliance Monitor" description="LARR Act 2013 compliance tracking — SIA, hearings, R&R, compensation timelines." />} />
-      <Route path="/central/integration" element={<ComingSoon portalLabel="Central Government" portalHome="/central" navItems={CENTRAL_NAV} title="Integration Hub" description="Per-state adapter status connecting 28 different land record systems into one standard." />} />
+      <Route path="/central" element={<ProtectedRoute role="central"><CentralDashboard /></ProtectedRoute>} />
+      <Route path="/central/states" element={<ProtectedRoute role="central"><CentralStates /></ProtectedRoute>} />
+      <Route path="/central/gis" element={<ProtectedRoute role="central"><CentralGis /></ProtectedRoute>} />
+      <Route path="/central/budget" element={<ProtectedRoute role="central"><ComingSoon portalLabel="Central Government" portalHome="/central" navItems={CENTRAL_NAV} title="Central Budget & Financial Oversight" description="Allocation vs. release vs. utilization per state, with milestone-based fund triggers." /></ProtectedRoute>} />
+      <Route path="/central/compliance" element={<ProtectedRoute role="central"><ComingSoon portalLabel="Central Government" portalHome="/central" navItems={CENTRAL_NAV} title="Policy Compliance Monitor" description="LARR Act 2013 compliance tracking — SIA, hearings, R&R, compensation timelines." /></ProtectedRoute>} />
+      <Route path="/central/integration" element={<ProtectedRoute role="central"><ComingSoon portalLabel="Central Government" portalHome="/central" navItems={CENTRAL_NAV} title="Integration Hub" description="Per-state adapter status connecting 28 different land record systems into one standard." /></ProtectedRoute>} />
 
       {/* State Government */}
-      <Route path="/state" element={<StateDashboard />} />
-      <Route path="/state/districts" element={<StateDistricts />} />
-      <Route path="/state/gis" element={<StateGis />} />
-      <Route path="/state/budget" element={<ComingSoon portalLabel="State Government" portalHome="/state" navItems={STATE_NAV} title="State Budget Tracker" description="Central allocation vs. utilization, drilled down to each district." />} />
+      <Route path="/state" element={<ProtectedRoute role="state"><StateDashboard /></ProtectedRoute>} />
+      <Route path="/state/districts" element={<ProtectedRoute role="state"><StateDistricts /></ProtectedRoute>} />
+      <Route path="/state/gis" element={<ProtectedRoute role="state"><StateGis /></ProtectedRoute>} />
+      <Route path="/state/budget" element={<ProtectedRoute role="state"><ComingSoon portalLabel="State Government" portalHome="/state" navItems={STATE_NAV} title="State Budget Tracker" description="Central allocation vs. utilization, drilled down to each district." /></ProtectedRoute>} />
 
       {/* District / Collector */}
-      <Route path="/collector" element={<CollectorDashboard />} />
-      <Route path="/collector/map" element={<CollectorMap />} />
-      <Route path="/collector/approvals" element={<CollectorApprovals />} />
-      <Route path="/collector/parcel" element={<CollectorParcel />} />
-      <Route path="/collector/parcel/:id" element={<CollectorParcel />} />
-      <Route path="/collector/budget" element={<ComingSoon portalLabel="District / Collector" portalHome="/collector" navItems={COLLECTOR_NAV} title="Compensation & Budget Tracker" description="District budget utilization, per-project breakdown, and R&R status." />} />
-      <Route path="/collector/alerts" element={<ComingSoon portalLabel="District / Collector" portalHome="/collector" navItems={COLLECTOR_NAV} title="Alerts & Dispute Management" description="Auto-generated deadline, fairness, and grievance-escalation alerts." />} />
-      <Route path="/collector/analytics" element={<ComingSoon portalLabel="District / Collector" portalHome="/collector" navItems={COLLECTOR_NAV} title="District Analytics" description="Acquisition velocity, average time per stage, and officer performance." />} />
+      <Route path="/collector" element={<ProtectedRoute role="collector"><CollectorDashboard /></ProtectedRoute>} />
+      <Route path="/collector/map" element={<ProtectedRoute role="collector"><CollectorMap /></ProtectedRoute>} />
+      <Route path="/collector/approvals" element={<ProtectedRoute role="collector"><CollectorApprovals /></ProtectedRoute>} />
+      <Route path="/collector/parcel" element={<ProtectedRoute role="collector"><CollectorParcel /></ProtectedRoute>} />
+      <Route path="/collector/parcel/:id" element={<ProtectedRoute role="collector"><CollectorParcel /></ProtectedRoute>} />
+      <Route path="/collector/budget" element={<ProtectedRoute role="collector"><ComingSoon portalLabel="District / Collector" portalHome="/collector" navItems={COLLECTOR_NAV} title="Compensation & Budget Tracker" description="District budget utilization, per-project breakdown, and R&R status." /></ProtectedRoute>} />
+      <Route path="/collector/alerts" element={<ProtectedRoute role="collector"><ComingSoon portalLabel="District / Collector" portalHome="/collector" navItems={COLLECTOR_NAV} title="Alerts & Dispute Management" description="Auto-generated deadline, fairness, and grievance-escalation alerts." /></ProtectedRoute>} />
+      <Route path="/collector/analytics" element={<ProtectedRoute role="collector"><ComingSoon portalLabel="District / Collector" portalHome="/collector" navItems={COLLECTOR_NAV} title="District Analytics" description="Acquisition velocity, average time per stage, and officer performance." /></ProtectedRoute>} />
 
       {/* Project Implementing Agency */}
-      <Route path="/pia" element={<PiaDashboard />} />
-      <Route path="/pia/projects" element={<PiaProjects />} />
-      <Route path="/pia/land" element={<PiaLand />} />
-      <Route path="/pia/landowners" element={<PiaLandowners />} />
-      <Route path="/pia/documents" element={<PiaDocuments />} />
-      <Route path="/pia/grievances" element={<PiaGrievances />} />
+      <Route path="/pia" element={<ProtectedRoute role="pia"><PiaDashboard /></ProtectedRoute>} />
+      <Route path="/pia/projects" element={<ProtectedRoute role="pia"><PiaProjects /></ProtectedRoute>} />
+      <Route path="/pia/land" element={<ProtectedRoute role="pia"><PiaLand /></ProtectedRoute>} />
+      <Route path="/pia/landowners" element={<ProtectedRoute role="pia"><PiaLandowners /></ProtectedRoute>} />
+      <Route path="/pia/documents" element={<ProtectedRoute role="pia"><PiaDocuments /></ProtectedRoute>} />
+      <Route path="/pia/grievances" element={<ProtectedRoute role="pia"><PiaGrievances /></ProtectedRoute>} />
 
       {/* Field Officer */}
-      <Route path="/field" element={<FieldDashboard />} />
-      <Route path="/field/inspection" element={<FieldInspection />} />
-      <Route path="/field/map" element={<FieldMap />} />
+      <Route path="/field" element={<ProtectedRoute role="field"><FieldDashboard /></ProtectedRoute>} />
+      <Route path="/field/inspection" element={<ProtectedRoute role="field"><FieldInspection /></ProtectedRoute>} />
+      <Route path="/field/map" element={<ProtectedRoute role="field"><FieldMap /></ProtectedRoute>} />
 
       {/* Citizen / Landowner */}
-      <Route path="/citizen" element={<MyLands />} />
-      <Route path="/citizen/timeline" element={<CitizenTimeline />} />
-      <Route path="/citizen/compensation" element={<CitizenCompensation />} />
-      <Route path="/citizen/documents" element={<CitizenDocuments />} />
-      <Route path="/citizen/notifications" element={<CitizenNotifications />} />
-      <Route path="/citizen/grievance" element={<CitizenGrievance />} />
+      <Route path="/citizen" element={<ProtectedRoute role="citizen"><MyLands /></ProtectedRoute>} />
+      <Route path="/citizen/timeline" element={<ProtectedRoute role="citizen"><CitizenTimeline /></ProtectedRoute>} />
+      <Route path="/citizen/compensation" element={<ProtectedRoute role="citizen"><CitizenCompensation /></ProtectedRoute>} />
+      <Route path="/citizen/documents" element={<ProtectedRoute role="citizen"><CitizenDocuments /></ProtectedRoute>} />
+      <Route path="/citizen/notifications" element={<ProtectedRoute role="citizen"><CitizenNotifications /></ProtectedRoute>} />
+      <Route path="/citizen/grievance" element={<ProtectedRoute role="citizen"><CitizenGrievance /></ProtectedRoute>} />
 
       {/* Legal / policy pages */}
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />

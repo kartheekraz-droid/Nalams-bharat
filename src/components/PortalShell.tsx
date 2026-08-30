@@ -1,7 +1,8 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import LanguageSwitcher from './LanguageSwitcher'
 import SiteFooter from './SiteFooter'
+import { supabase } from '../lib/supabaseClient'
 
 export interface PortalNavItem {
   label: string
@@ -24,6 +25,12 @@ export default function PortalShell({
   children: ReactNode
 }) {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
+
+  async function handleSignOut() {
+    await supabase.auth.signOut()
+    navigate('/login', { replace: true })
+  }
 
   return (
     <div className="grid grid-cols-[240px_1fr] min-h-[calc(100vh-10px)] max-[900px]:grid-cols-1">
@@ -58,6 +65,7 @@ export default function PortalShell({
           <div className="flex items-center gap-3 flex-wrap">{topbarLeft}</div>
           <div className="flex items-center gap-3 flex-wrap">
             {topbarRight}
+            <button type="button" onClick={handleSignOut} className="btn btn-saffron !py-2 !px-4 text-sm">Sign Out</button>
             <LanguageSwitcher variant="light" />
           </div>
         </div>

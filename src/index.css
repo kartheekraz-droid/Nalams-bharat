@@ -205,3 +205,41 @@ body {
 .img-pop {
   animation: img-pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* ---------- authentication + interactive flex/card hover ---------- */
+.auth-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.auth-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 55px rgba(0, 0, 80, 0.14);
+  border-color: #ff9933;
+}
+.auth-role {
+  @apply flex items-center justify-center min-h-[58px] text-center border-2 border-line rounded-xl px-3 py-2.5 cursor-pointer text-xs font-bold bg-white;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+.auth-role:hover {
+  transform: translateY(-3px);
+  border-color: #ff9933;
+  box-shadow: 0 10px 24px rgba(255, 153, 51, 0.16);
+  background: #fff8ee;
+}
+.auth-role-active {
+  border-color: #ff9933;
+  background: #fff4e6;
+  color: #7a3b00;
+  box-shadow: 0 8px 20px rgba(255, 153, 51, 0.14);
+}
+
+/* Dashboard boxes already use .card; steps and common interactive rows get the same lift. */
+.step,
+.hover-box {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.step:hover,
+.hover-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 80, 0.10);
+  border-color: #ff9933;
+}
